@@ -1,0 +1,13 @@
+{
+  "agent": "agent-ops-project-manager",
+  "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash", "SendMessage"],
+  "edit": {
+    "allow": ["agent-drafts/*.md", "agent-drafts/policy/*.json"],
+    "deny": []
+  },
+  "bash": [
+    ["git", "status"],
+    ["git", "diff"],
+    ["git", "diff", "--", "agent-drafts"]
+  ]
+}

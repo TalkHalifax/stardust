@@ -1,0 +1,16 @@
+{
+  "name": "stardust",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stardust, the TalkHalifax home tablet",
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:hooks",
+    "test:hooks": "node --test test/hooks/agent-guard.test.mjs test/hooks/agent-guard-worktrees.test.mjs test/hooks/promote-agent-drafts.test.mjs test/hooks/promote-protected-drafts.test.mjs",
+    "agents:promote": "node scripts/promote-agent-drafts.mjs",
+    "drafts:promote": "node scripts/promote-protected-drafts.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

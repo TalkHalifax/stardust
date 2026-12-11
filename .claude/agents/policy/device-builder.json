@@ -1,0 +1,32 @@
+{
+  "agent": "device-builder",
+  "level": "L2",
+  "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash", "TaskStop"],
+  "edit": {
+    "allow": [
+      "device/**",
+      "test/device/**",
+      "protected-drafts/package.json",
+      "protected-drafts/.github/workflows/*.yml",
+      "protected-drafts/scripts/*.mjs"
+    ],
+    "deny": []
+  },
+  "bash": [
+    ["npm", "test"],
+    ["npm", "run", "test:hooks"],
+    ["git", "status"],
+    ["git", "status", "--short"],
+    ["git", "diff"],
+    ["git", "diff", "--stat"],
+    ["git", "branch", "--show-current"],
+    ["git", "checkout", "-b", "re:^device/[a-z0-9._-]+$"],
+    ["git", "add", "re:^device/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"],
+    ["git", "add", "re:^test/device/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"],
+    ["git", "add", "protected-drafts/package.json"],
+    ["git", "add", "re:^protected-drafts/\\.github/workflows/[a-z0-9-]+\\.yml$"],
+    ["git", "add", "re:^protected-drafts/scripts/[a-z0-9-]+\\.mjs$"],
+    ["cp", "package.json", "protected-drafts/package.json"],
+    ["git", "commit", "-m", "*"]
+  ]
+}

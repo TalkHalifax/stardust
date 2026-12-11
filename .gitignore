@@ -1,0 +1,7 @@
+node_modules/
+.agent-tmp/
+.env*
+.dev.vars*
+.DS_Store
+.claude/settings.local.json
+.claude/worktrees/
